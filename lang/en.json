@@ -1,0 +1,40 @@
+{
+  "BURNAUC": {
+    "Title": "Auction", "Close": "Close", "Prev": "Back", "Next": "Next",
+    "NewHouse": "Auction", "NewWhen": "today at sunset", "NoLots": "No lots",
+    "From": "from {price}", "AtMerchant": "merchant price {price}", "SoldFor": "sold {price}", "Gold": "{n} gp",
+    "Going": "I'm going", "NotGoing": "not going", "SellOwn": "consign", "ToHall": "to the hall", "ToPoster": "the poster", "FaceHint": "Drag the picture under the frame, scroll to zoom. The cross marks the mouth.", "ToAuction": "To the auction", "SellThings": "Consign items", "Soon": "Bidding starts soon", "Leave": "Leave the hall", "PlaceBoard": "Place notice board", "PlaceBoardHint": "Click the scene where the board should stand. Esc cancels.", "OnBoard": "On the board", "NoScene": "No scene is open",
+    "GmBook": "ledger", "OpenHall": "open the hall", "OpenPoster": "poster",
+    "SellTitle": "Consign an item", "Receipt": "Receipt", "NothingToSell": "nothing to consign",
+    "HeldFrom": "left from {price}", "Unsold": "unsold", "Less": "less", "More": "more",
+    "RowMerchant": "merchant price", "RowReserve": "no less than", "RowSold": "sold for", "RowFee": "house fee", "RowHand": "you get", "RowHandFrom": "you get from",
+    "RowStart": "start", "RowQty": "quantity", "StampTaken": "TAKEN", "StampSold": "SOLD", "StampUnsold": "UNSOLD",
+    "Consign": "consign", "Collect": "collect {n}", "TakeBack": "take back",
+    "SealedName": "Mystery sack", "SealedType": "unknown", "SealedDesc": "The sack is tied shut. You learn what's inside once it's yours.", "UnidentName": "Unknown item",
+    "Pass": "pass", "Pledge": "chip in {n}",
+    "Skill": { "ins": "Insight", "per": "Persuasion", "itm": "Intimidation" },
+    "InsHint": "limit around {n}", "InsNone": "not interested", "InsFail": "hard to read", "PerOk": "eases off", "PerFail": "digs in", "ItmOk": "shaken", "ItmFail": "angered",
+    "PrevLot": "previous", "NextLot": "next", "StartLot": "start", "CloseHall": "close the hall", "Pause": "pause", "Resume": "resume", "Hammer": "hammer", "Withdraw": "withdraw",
+    "GmBid": "bids {price}", "GmPass": "passes",
+    "Phrase": { "open": "{lot}!", "start": "Starting at {price}", "call": "{price} gold!", "one": "Going once…", "two": "Going twice…", "three": "Gone!", "sold": "Sold!\n{name}", "nobody": "No takers", "bid": "{price}!", "pass": "Pass" },
+    "PhraseLabel": { "open": "shows the lot", "start": "opening price", "call": "repeats the bid", "one": "once", "two": "twice", "three": "gone", "sold": "sold", "nobody": "no takers", "bid": "bidder bids", "pass": "bidder passes" },
+    "PhraseHint": "Phrases may use {lot}, {price}, {name}. Leave a field empty for the default.",
+    "Nature": { "scalper": "Scalper", "bully": "Bully", "agent": "Agent", "secret": "Secret buyer", "collector": "Collector" },
+    "Tab": { "lots": "Lots", "rivals": "Rivals", "consigned": "Consigned", "house": "House" },
+    "House": "Auction house", "AddHouse": "New auction", "Publish": "put up poster", "Unpublish": "take it down", "NextVisit": "next visit", "NewRival": "new", "NewRivalName": "Rival",
+    "DropLots": "Drop items, an item folder or a roll table here", "SealedShort": "sack", "UnidentShort": "unidentified", "Sealed": "in a sack", "Passed": "unsold",
+    "OwnerNote": "{name}, no less than {price}", "BackOn": "back on sale", "MoveUp": "move up", "Delete": "remove",
+    "Auctioneer": "Auctioneer", "Hero": "Hero", "Name": "name", "Dative": "sold to", "NatureLabel": "nature", "Budget": "budget", "Comes": "attends", "PickImage": "image", "HeadSize": "head",
+    "DropAuctioneer": "Drop an actor here. Click the picture to mark the mouth.",
+    "OnLots": "on sale", "NoConsigned": "Nothing consigned", "Status": "now", "ToLots": "put on sale", "GiveBack": "return to owner",
+    "HouseName": "name", "HouseWhen": "when", "Commission": "commission, %", "DC": "check DC", "DeleteHouse": "delete auction", "DeleteHouseAsk": "Delete “{name}”? Consigned items inside: {n}; they will be lost.",
+    "NoGM": "No GM online", "OnlyActiveGM": "Another GM runs the auction", "NoMoney": "Not enough gold", "NoMoneyGm": "{name}: not enough gold, the lot is unsold", "NoActor": "The character is gone", "TableEmpty": "No items in that table", "NeedDnd": "Auction needs the dnd5e system", "GmError": "Auction: {error}",
+    "ChatSold": "{lot} — {name}, {price} gp",
+    "Note": { "NoAuction": "There is no auction right now", "NeedCharacter": "You need a character", "HallClosed": "The hall is closed", "Soon": "Bidding starts soon", "NoMoney": "Not enough gold", "Outbid": "You have already been outbid", "CantSell": "This item can't be consigned", "Error": "Something went wrong; the GM can see the error" },
+    "Settings": {
+      "Pace": { "Name": "Auction pace", "Hint": "Higher is slower: more time to think between calls." },
+      "Chat": { "Name": "Post to chat", "Hint": "The poster and sold lots." },
+      "Key": "Open the auction"
+    }
+  }
+}

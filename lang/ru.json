@@ -1,0 +1,40 @@
+{
+  "BURNAUC": {
+    "Title": "Аукцион", "Close": "Закрыть", "Prev": "Назад", "Next": "Дальше",
+    "NewHouse": "Аукцион", "NewWhen": "сегодня на закате", "NoLots": "Лотов нет",
+    "From": "от {price}", "AtMerchant": "у торговца {price}", "SoldFor": "продано {price}", "Gold": "{n} зм",
+    "Going": "иду", "NotGoing": "передумать", "SellOwn": "сдать своё", "ToHall": "в зал", "ToPoster": "к афише", "FaceHint": "Тяни картинку под рамку, колесо — крупнее или мельче. Крестик — рот.", "ToAuction": "На аукцион", "SellThings": "Сдать вещи на торги", "Soon": "Торги скоро начнутся", "Leave": "Выйти из зала", "PlaceBoard": "Выставить тумбу", "PlaceBoardHint": "Щёлкни на сцене, где поставить тумбу. Esc — отмена.", "OnBoard": "На тумбе", "NoScene": "Нет открытой сцены",
+    "GmBook": "книга", "OpenHall": "открыть зал", "OpenPoster": "афиша",
+    "SellTitle": "Сдать на торги", "Receipt": "Расписка", "NothingToSell": "сдавать нечего",
+    "HeldFrom": "сдано от {price}", "Unsold": "не продано", "Less": "меньше", "More": "больше",
+    "RowMerchant": "у торговца", "RowReserve": "не дешевле", "RowSold": "ушло за", "RowFee": "аукциону", "RowHand": "на руки", "RowHandFrom": "на руки от",
+    "RowStart": "старт", "RowQty": "сколько", "StampTaken": "ПРИНЯТО", "StampSold": "ПРОДАНО", "StampUnsold": "НЕ УШЛО",
+    "Consign": "сдать", "Collect": "забрать {n}", "TakeBack": "забрать назад",
+    "SealedName": "Кот в мешке", "SealedType": "неизвестно", "SealedDesc": "Мешок завязан. Что внутри, узнаешь после покупки.", "UnidentName": "Неизвестный предмет",
+    "Pass": "пас", "Pledge": "скинуться {n}",
+    "Skill": { "ins": "Проницательность", "per": "Убеждение", "itm": "Запугивание" },
+    "InsHint": "потолок около {n}", "InsNone": "лот не нужен", "InsFail": "не понять", "PerOk": "сбавит", "PerFail": "упёрся", "ItmOk": "струхнул", "ItmFail": "разозлился",
+    "PrevLot": "прошлый", "NextLot": "следующий", "StartLot": "начать", "CloseHall": "закрыть зал", "Pause": "пауза", "Resume": "дальше", "Hammer": "молоток", "Withdraw": "снять лот",
+    "GmBid": "ставит {price}", "GmPass": "пас",
+    "Phrase": { "open": "{lot}!", "start": "Начнём с {price}", "call": "{price} золотых!", "one": "Раз…", "two": "Два…", "three": "Три!", "sold": "Продано!\n{name}", "nobody": "Никому", "bid": "{price}!", "pass": "Пас" },
+    "PhraseLabel": { "open": "показывает лот", "start": "первая цена", "call": "повторяет ставку", "one": "раз", "two": "два", "three": "три", "sold": "продано", "nobody": "никто не взял", "bid": "участник ставит", "pass": "участник пасует" },
+    "PhraseHint": "В фразах можно писать {lot}, {price}, {name}. Пустое поле — фраза по умолчанию.",
+    "Nature": { "scalper": "Скупщик", "bully": "Задира", "agent": "Поверенный", "secret": "Тайный покупатель", "collector": "Коллекционер" },
+    "Tab": { "lots": "Лоты", "rivals": "Соперники", "consigned": "Сданное", "house": "Аукцион" },
+    "House": "Аукцион", "AddHouse": "Новый аукцион", "Publish": "вывесить", "Unpublish": "снять афишу", "NextVisit": "следующий визит", "NewRival": "новый", "NewRivalName": "Соперник",
+    "DropLots": "Перетащи сюда предметы, папку предметов или таблицу", "SealedShort": "мешок", "UnidentShort": "не опознан", "Sealed": "в мешке", "Passed": "не ушло",
+    "OwnerNote": "{name}, не дешевле {price}", "BackOn": "снова на торги", "MoveUp": "выше", "Delete": "убрать",
+    "Auctioneer": "Аукционист", "Hero": "Герой", "Name": "имя", "Dative": "кому", "NatureLabel": "характер", "Budget": "бюджет", "Comes": "придёт", "PickImage": "картинка", "HeadSize": "голова",
+    "DropAuctioneer": "Перетащи сюда актёра. Щелчок по картинке — где рот.",
+    "OnLots": "на торгах", "NoConsigned": "Ничего не сдано", "Status": "сейчас", "ToLots": "на торги", "GiveBack": "вернуть хозяину",
+    "HouseName": "название", "HouseWhen": "когда", "Commission": "комиссия, %", "DC": "сложность бросков", "DeleteHouse": "удалить аукцион", "DeleteHouseAsk": "Удалить «{name}»? Сданных вещей внутри: {n}, они пропадут.",
+    "NoGM": "Нет ГМа", "OnlyActiveGM": "Торги ведёт другой ГМ", "NoMoney": "Не хватает золота", "NoMoneyGm": "{name}: не хватило золота, лот не продан", "NoActor": "Персонажа больше нет", "TableEmpty": "В таблице не нашлось предметов", "NeedDnd": "Аукцион работает с системой dnd5e", "GmError": "Аукцион: {error}",
+    "ChatSold": "{lot} — {name}, {price} зм",
+    "Note": { "NoAuction": "Аукциона сейчас нет", "NeedCharacter": "Нужен персонаж", "HallClosed": "Зал закрыт", "Soon": "Торги скоро начнутся", "NoMoney": "Не хватает золота", "Outbid": "Ставку уже перебили", "CantSell": "Эту вещь не сдать", "Error": "Что-то пошло не так, ГМ видит ошибку" },
+    "Settings": {
+      "Pace": { "Name": "Темп торгов", "Hint": "Больше — медленнее счёт и больше времени подумать." },
+      "Chat": { "Name": "Писать в чат", "Hint": "Афиша и проданные лоты." },
+      "Key": "Открыть аукцион"
+    }
+  }
+}
