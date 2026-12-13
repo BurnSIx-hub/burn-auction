@@ -132,6 +132,12 @@ export function fitText(node, max, from, min = 12) {
   const w = textWidth(node);
   if (w > max) node.style.fontSize = `${Math.max(min, Math.floor(from * max / w * 2) / 2)}px`;
 }
+/** Ужать строку из нескольких частей разного кегля, сохранив соотношение. gap — просвет между ними, он не сжимается. */
+export function fitParts(node, max, gap) {
+  const w = textWidth(node), g = gap * (node.children.length - 1);
+  if (w <= max) return;
+  for (const c of node.children) c.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(c).fontSize) * (max - g) / (w - g) * 2) / 2}px`;
+}
 /** Ширина строки в точках сцены. */
 export function textWidth(node) {
   const k = (cur.stage?.getBoundingClientRect().width || W) / W, r = document.createRange();

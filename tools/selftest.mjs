@@ -197,6 +197,12 @@ t("персонаж сидит в середине", A.seat([{ id: 1 }, { id: 2 
   const kr = flat(ru).sort(), ke = flat(en).sort();
   eq("ключи ru = en", kr.filter((k) => !ke.includes(k)).concat(ke.filter((k) => !kr.includes(k))), []);
   t("в английском нет кириллицы", !/[а-яё]/i.test(JSON.stringify(en)));
+  const pairs = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? pairs(v, `${p}${k}.`) : [`${p}${k} ${(v.match(/\{\w+\}/g) ?? []).sort().join()}`])).sort();
+  for (const { lang, path: file } of man.languages.filter((l) => l.lang !== "en")) {
+    const o = JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+    eq(`ключи и подстановки ${lang} = en`, pairs(o), pairs(en));
+    if (lang !== "ru") t(`в ${lang} нет кириллицы`, !/[а-яё]/i.test(JSON.stringify(o)));
+  }
   for (const f of [...man.esmodules, ...man.styles, ...man.languages.map((l) => l.path)]) t(`есть ${f}`, fs.existsSync(path.join(ROOT, f)));
   const code = fs.readdirSync(path.join(ROOT, "scripts")).map((f) => fs.readFileSync(path.join(ROOT, "scripts", f), "utf8")).join("\n");
   const used = [...code.matchAll(/\bL[F]?\("([\w.]+)"/g)].map((m) => `BURNAUC.${m[1]}`);

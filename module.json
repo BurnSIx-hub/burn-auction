@@ -1,18 +1,19 @@
 {
   "id": "burn-auction",
   "title": "🔥 Auction",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "compatibility": { "minimum": "13", "verified": "14" },
   "description": "Town auctions for dnd5e: a poster with today's lots, NPC rivals who bid on their own, and a consignment desk for the party's loot.",
   "authors": [{ "name": "Vyazn & Claude" }],
   "url": "https://github.com/BurnSIx-hub/burn-auction",
   "manifest": "https://github.com/BurnSIx-hub/burn-auction/releases/latest/download/module.json",
-  "download": "https://github.com/BurnSIx-hub/burn-auction/releases/download/v0.1.1/module.zip",
+  "download": "https://github.com/BurnSIx-hub/burn-auction/releases/download/v0.1.2/module.zip",
   "esmodules": ["scripts/main.mjs"],
   "styles": ["styles/auction.css"],
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" },
-    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" }
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
+    { "lang": "es", "name": "Español", "path": "lang/es.json" }
   ],
   "socket": true,
   "relationships": { "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "4.0.0" } }] }

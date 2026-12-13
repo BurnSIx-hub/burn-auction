@@ -1,0 +1,40 @@
+{
+  "BURNAUC": {
+    "Title": "Subasta", "Close": "Cerrar", "Prev": "Atrás", "Next": "Sig.",
+    "NewHouse": "Subasta", "NewWhen": "hoy al atardecer", "NoLots": "Sin lotes",
+    "From": "desde {price}", "AtMerchant": "en tienda {price}", "SoldFor": "vendido {price}", "Gold": "{n} po",
+    "Going": "voy", "NotGoing": "no voy", "SellOwn": "vender algo", "ToHall": "a la sala", "ToPoster": "al cartel", "FaceHint": "Arrastra la imagen bajo el marco y usa la rueda para ampliar. La cruz marca la boca.", "ToAuction": "A la subasta", "SellThings": "Poner objetos a subasta", "Soon": "La puja empieza pronto", "Leave": "Salir de la sala", "PlaceBoard": "Colocar el tablón", "PlaceBoardHint": "Haz clic en la escena para colocar el tablón de anuncios. Esc cancela.", "OnBoard": "En el tablón", "NoScene": "No hay ninguna escena abierta",
+    "GmBook": "libro", "OpenHall": "abrir la sala", "OpenPoster": "cartel",
+    "SellTitle": "Poner a subasta", "Receipt": "Resguardo", "NothingToSell": "nada que entregar",
+    "HeldFrom": "entregado desde {price}", "Unsold": "sin vender", "Less": "menos", "More": "más",
+    "RowMerchant": "en tienda", "RowReserve": "no menos de", "RowSold": "vendido por", "RowFee": "para la casa", "RowHand": "recibes", "RowHandFrom": "recibes desde",
+    "RowStart": "salida", "RowQty": "cantidad", "StampTaken": "RECIBIDO", "StampSold": "VENDIDO", "StampUnsold": "DESIERTO",
+    "Consign": "entregar", "Collect": "cobrar {n}", "TakeBack": "retirar",
+    "SealedName": "Saco misterioso", "SealedType": "desconocido", "SealedDesc": "El saco está atado. Sabrás lo que hay dentro cuando lo compres.", "UnidentName": "Objeto desconocido",
+    "Pass": "paso", "Pledge": "poner {n}",
+    "Skill": { "ins": "Perspicacia", "per": "Persuasión", "itm": "Intimidación" },
+    "InsHint": "tope sobre {n}", "InsNone": "no le interesa", "InsFail": "no se le nota", "PerOk": "cede", "PerFail": "se planta", "ItmOk": "se achica", "ItmFail": "se enfada",
+    "PrevLot": "anterior", "NextLot": "siguiente", "StartLot": "empezar", "CloseHall": "cerrar la sala", "Pause": "pausa", "Resume": "seguir", "Hammer": "martillo", "Withdraw": "retirar lote",
+    "GmBid": "puja {price}", "GmPass": "pasa",
+    "Phrase": { "open": "¡{lot}!", "start": "Salida: {price}", "call": "¡{price} de oro!", "one": "A la una…", "two": "A las dos…", "three": "¡A las tres!", "sold": "¡Vendido!\n{name}", "nobody": "Desierto", "bid": "¡{price}!", "pass": "Paso" },
+    "PhraseLabel": { "open": "presenta el lote", "start": "precio de salida", "call": "repite la puja", "one": "a la una", "two": "a las dos", "three": "a las tres", "sold": "vendido", "nobody": "sin pujas", "bid": "alguien puja", "pass": "alguien pasa" },
+    "PhraseHint": "Las frases pueden usar {lot}, {price} y {name}. Si el campo está vacío, se usa la frase estándar.",
+    "Nature": { "scalper": "Revendedor", "bully": "Matón", "agent": "Apoderado", "secret": "Comprador secreto", "collector": "Coleccionista" },
+    "Tab": { "lots": "Lotes", "rivals": "Rivales", "consigned": "Entregados", "house": "Subasta" },
+    "House": "Casa de subastas", "AddHouse": "Nueva subasta", "Publish": "colgar cartel", "Unpublish": "quitar cartel", "NextVisit": "próxima visita", "NewRival": "nuevo", "NewRivalName": "Rival",
+    "DropLots": "Suelta aquí objetos, una carpeta de objetos o una tabla aleatoria", "SealedShort": "saco", "UnidentShort": "sin identificar", "Sealed": "en un saco", "Passed": "desierto",
+    "OwnerNote": "{name}, no menos de {price}", "BackOn": "otra vez a la venta", "MoveUp": "subir", "Delete": "quitar",
+    "Auctioneer": "Subastador", "Hero": "Héroe", "Name": "nombre", "Dative": "vendido a", "NatureLabel": "carácter", "Budget": "presupuesto", "Comes": "asiste", "PickImage": "imagen", "HeadSize": "cabeza",
+    "DropAuctioneer": "Suelta aquí un actor. Haz clic en la imagen para marcar la boca.",
+    "OnLots": "a la venta", "NoConsigned": "Nada entregado", "Status": "estado", "ToLots": "subastar", "GiveBack": "devolver",
+    "HouseName": "nombre", "HouseWhen": "cuándo", "Commission": "comisión, %", "DC": "CD de pruebas", "DeleteHouse": "borrar subasta", "DeleteHouseAsk": "¿Borrar «{name}»? Los objetos entregados ({n}) se perderán.",
+    "NoGM": "No hay ningún director de juego conectado", "OnlyActiveGM": "La subasta la dirige otro director de juego", "NoMoney": "No tienes suficiente oro", "NoMoneyGm": "{name} no tenía oro suficiente; el lote quedó sin vender", "NoActor": "El personaje ya no existe", "TableEmpty": "No hay objetos en esa tabla", "NeedDnd": "La subasta solo funciona con el sistema dnd5e", "GmError": "Subasta: {error}",
+    "ChatSold": "{lot} — {name}, {price} po",
+    "Note": { "NoAuction": "Ahora no hay ninguna subasta", "NeedCharacter": "Necesitas un personaje", "HallClosed": "La sala está cerrada", "Soon": "La puja empieza pronto", "NoMoney": "No tienes suficiente oro", "Outbid": "Ya han superado tu puja", "CantSell": "Este objeto no se puede subastar", "Error": "Algo ha salido mal. El director de juego puede ver el error." },
+    "Settings": {
+      "Pace": { "Name": "Ritmo de la subasta", "Hint": "Cuanto más alto el valor, más lenta la cuenta y más tiempo para pensar." },
+      "Chat": { "Name": "Publicar en el chat", "Hint": "Envía al chat el cartel y los lotes vendidos." },
+      "Key": "Abrir la subasta"
+    }
+  }
+}

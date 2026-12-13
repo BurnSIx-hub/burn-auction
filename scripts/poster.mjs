@@ -2,7 +2,7 @@
 
 import { fmt } from "./logic.mjs";
 import { engraveLot, engraveFace } from "./engrave.mjs";
-import { L, LF, esc, asset, el, openStage, stageEl, screenName, plank, fitText, textWidth, printFrame, rule, coin, RING, INK } from "./frame.mjs";
+import { L, LF, esc, asset, el, openStage, stageEl, screenName, plank, fitText, fitParts, textWidth, printFrame, rule, coin, RING, INK } from "./frame.mjs";
 
 const PAGE = 12;
 const st = { view: null, cur: null, page: 0, act: null, run: 0 };
@@ -75,6 +75,7 @@ async function hero(host, run) {
   fitHeight($(".hd"), 54, 20);
   $(".hp").innerHTML = l.status === "sold" ? `<b>${esc(LF("SoldFor", { price: fmt(l.soldFor) }))}</b><span>${esc(l.soldTo)}</span>`
     : `<b>${esc(LF("From", { price: fmt(l.start) }))}</b>${l.value ? `<span>${esc(LF("AtMerchant", { price: fmt(l.value) }))}</span>` : ""}`;
+  fitParts($(".hp"), 420, 26);
 }
 
 /** Уменьшить кегль, пока текст не влезет по высоте. */

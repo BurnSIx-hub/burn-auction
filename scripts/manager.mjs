@@ -186,8 +186,7 @@ async function rivals(house, left, right) {
     field(L("NatureLabel"), "select", r.nature, (v) => set({ nature: v }), { options: Object.fromEntries(Object.keys(NATURES).map((k) => [k, L(`Nature.${k}`)])) }),
     field(L("Budget"), "number", r.budget, (v) => set({ budget: v, spent: 0 })),
     field(L("Comes"), "check", r.on, (v) => set({ on: v })),
-    picture(r.img, (img) => set({ img, face: null })),
-    tools(link(L("Delete"), () => edit((h) => { h.rivals = h.rivals.filter((x) => x.id !== id); })))
+    picture(r.img, (img) => set({ img, face: null }), link(L("Delete"), () => edit((h) => { h.rivals = h.rivals.filter((x) => x.id !== id); })))
   );
 }
 
@@ -240,7 +239,7 @@ async function faceEditor(img, face, fn) {
   return box;
 }
 
-const picture = (img, fn) => tools(link(L("PickImage"), () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: img, callback: fn }).render(true)));
+const picture = (img, fn, ...more) => tools(link(L("PickImage"), () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: img, callback: fn }).render(true)), ...more);
 
 async function newRival() {
   const id = newId(), keys = Object.keys(NATURES);

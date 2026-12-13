@@ -188,6 +188,8 @@
 #burn-auction .form { position: absolute; left: 36px; width: 740px; top: 90px; }
 #burn-auction .form .fld label { width: 210px; }
 #burn-auction .note { font-size: 17px; line-height: 21px; font-weight: 500; margin: 8px 0; }
+#burn-auction .fe .note { margin: 2px 0; }
+#burn-auction .fe ~ .tools { margin-top: 4px; }
 #burn-auction .tools { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; }
 #burn-auction .lnk { border: 0; background: none; box-shadow: none; width: auto; height: 30px; min-height: 0; padding: 0; margin: 0; font: 700 20px "Burn Auction", Georgia, serif; color: var(--red); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 #burn-auction .lnk:hover { background: none; box-shadow: none; color: var(--ink); }
