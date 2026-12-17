@@ -41,13 +41,23 @@ const pace = () => Number(game.settings.get(MODULE_ID, "pace")) || 1;
 
 /* ───────────────────────────── Участники ─────────────────────────────── */
 
+/**
+ * Персонаж игрока — только свой. Поле character игрок правит сам (ядро не сверяет владельца),
+ * так что чужой актёр здесь не считается: иначе ставки и «скинуться» шли бы из чужого кошелька.
+ */
+export const heroOf = (u) => {
+  const a = u?.character;
+  return a && !u.isGM && a.testUserPermission(u, "OWNER") ? a : null;
+};
+
 /** Игроки с персонажами: [{user, actor}], персонаж один раз. */
 export function party({ active = true } = {}) {
   const seen = new Set(), out = [];
   for (const u of game.users) {
-    if (u.isGM || !u.character || (active && !u.active) || seen.has(u.character.id)) continue;
-    seen.add(u.character.id);
-    out.push({ user: u, actor: u.character });
+    const a = heroOf(u);
+    if (!a || (active && !u.active) || seen.has(a.id)) continue;
+    seen.add(a.id);
+    out.push({ user: u, actor: a });
   }
   return out;
 }
@@ -82,7 +92,7 @@ export function viewFor(user) {
   if (!S) return null;
   const house = getHouse(S.id), lot = house && curLot(house);
   if (!house) return null;
-  const H = S.H, me = user.isGM ? null : user.character;
+  const H = S.H, me = heroOf(user);
   // Пока ГМ не начал лот, игрокам — пустой стол и «Торги скоро начнутся».
   if (!user.isGM && (!lot || S.phase === "ready")) return { ...viewFor({ isGM: true }), lot: null, price: 0, min: 0, lead: null, phase: "wait", gm: false, own: false, figures: S.figs.map((f) => ({ id: f.id, pc: f.pc, name: f.name, img: f.img, face: f.face, x: f.x, bid: 0, out: false })), me: me ? { id: me.id, gold: purse(me), pledged: 0, pledgedTo: {}, rolled: [] } : null };
   const figures = S.figs.map((f) => {
@@ -193,8 +203,10 @@ function go(d) {
 async function startLot() {
   const house = getHouse(S.id), lot = curLot(house);
   if (!lot || lot.status !== "on") return;
-  S.figs = await buildFigures(house);
-  if (!S || S.phase === "open") return;
+  const s0 = S, figs = await buildFigures(house);
+  // Пока собирались фигуры, ГМ мог перелистнуть лот или закрыть зал: торг по старому лоту продал бы новый.
+  if (S !== s0 || S.phase !== "ready" || S.lotId !== lot.id) return;
+  S.figs = figs;
   const ceil = (S.ceilings[lot.id] ??= Object.fromEntries(house.rivals.filter((r) => r.on).map((r) => [r.id, ceilingFor(r, lot)])));
   S.H = openHall(lot, S.figs, ceil);
   // Хозяин своего лота не торгуется.
@@ -219,6 +231,8 @@ function bidNow(id, amount) {
 /** Круг: реплика, отказы, ставка соперника или счёт до молотка. */
 async function run(g, quiet) {
   const alive = () => S && g === S.gen && S.H && S.phase === "open";
+  // зал могли закрыть, пока звучала реплика перед run
+  if (!alive()) return;
   try {
     const H = S.H, k = pace();
     if (!quiet && H.lead) {
@@ -366,14 +380,14 @@ export async function gmCommand(cmd, data = {}) {
 const pledgedFor = (id) => Object.entries(S.H?.pledges[id] ?? {}).reduce((s, [from, n]) => s + Math.min(n, purse(game.actors.get(from))), 0);
 
 export function playerBid(user, amount) {
-  const a = user.character;
+  const a = heroOf(user);
   if (!a || !S?.H || S.paused || !S.viewers.has(user.id)) return false;
   if (Number(amount) > purse(a) + pledgedFor(a.id)) return "NoMoney";
   return bidNow(a.id, Number(amount)) || "Outbid";
 }
 
 export async function playerPass(user) {
-  const a = user.character;
+  const a = heroOf(user);
   if (!a || !S?.H || !passBid(S.H, a.id)) return;
   const g = ++S.gen;
   push();
@@ -383,7 +397,7 @@ export async function playerPass(user) {
 
 /** Скинуться: обещание золота другому герою на этот лот. */
 export function playerPledge(user, to, n) {
-  const a = user.character, f = S?.H && figureOf(S.H, to), v = Math.round(Number(n));
+  const a = heroOf(user), f = S?.H && figureOf(S.H, to), v = Math.round(Number(n));
   if (!a || !f?.pc || f.id === a.id || f.out || S.phase !== "open" || !(v > 0) || S.H.lead === a.id) return false;
   const m = (S.H.pledges[to] ??= {});
   m[a.id] = Math.min(purse(a), (m[a.id] ?? 0) + v);
@@ -393,7 +407,7 @@ export function playerPledge(user, to, n) {
 
 /** → {ok, hint?} или null. */
 export function playerSkill(user, rivalId, skill, total) {
-  const a = user.character, f = S?.H && figureOf(S.H, rivalId);
+  const a = heroOf(user), f = S?.H && figureOf(S.H, rivalId);
   if (!a || !f || f.pc || f.out || S.phase !== "open" || !isId(rivalId)) return null;
   const house = getHouse(S.id), r = house?.rivals.find((x) => x.id === rivalId);
   if (!r) return null;

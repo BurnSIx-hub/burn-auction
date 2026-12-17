@@ -49,13 +49,13 @@ async function buildPoster(user, id) {
     const img = E.figureImg(actor);
     faces.push({ id: actor.id, name: actor.name, img, face: house.faces[actor.id]?.face ?? await guessFace(img), going: !!house.going[actor.id] });
   }
-  const me = user.isGM ? null : user.character;
+  const me = E.heroOf(user);
   return { id: house.id, name: house.name, when: house.when, lots: house.lots.filter((l) => l.status !== "passed" && l.shown).map(lotView), faces, me: me ? { id: me.id } : null, going: me ? !!house.going[me.id] : false, gm: user.isGM, hall: E.hallOpen() === house.id };
 }
 let posterId = null;
 
 function buildSell(user, id) {
-  const house = getHouse(id), actor = user.character;
+  const house = getHouse(id), actor = E.heroOf(user);
   if (!house || !actor) return null;
   return {
     id: house.id, name: house.name, commission: house.commission, actorId: actor.id, gold: purse(actor),
@@ -100,7 +100,7 @@ const handlers = {
     await loadStore();
     let id = published();
     if (typeof msg.board === "string") {
-      const t = fromUuidSync(msg.board);
+      const t = fromUuidSync(msg.board, { strict: false });
       id = t?.documentName === "Tile" && !t.hidden ? boardHouse(t) : null;
     } else if (reachable(msg.house)) id = msg.house;
     const data = id && await buildPoster(user, id);
@@ -112,13 +112,13 @@ const handlers = {
     await loadStore();
     const id = reachable(msg.house) ? msg.house : published();
     const data = buildSell(user, id);
-    if (!data) return note(user.id, user.character ? "NoAuction" : "NeedCharacter");
+    if (!data) return note(user.id, E.heroOf(user) ? "NoAuction" : "NeedCharacter");
     watchers.sell.set(user.id, id);
     reply(user.id, { type: "auc.sellView", open: true, data });
   },
   /** «На аукцион»: место на лавке; зал открыт — сразу туда. */
   "auc.join": async (msg, user) => {
-    const a = user.character;
+    const a = E.heroOf(user);
     if (!a) return note(user.id, "NeedCharacter");
     if (!reachable(msg.house)) return note(user.id, "NoAuction");
     if (!getHouse(msg.house)?.going[a.id]) await editHouse(msg.house, (h) => { h.going[a.id] = true; });
@@ -127,9 +127,12 @@ const handlers = {
     await pushPoster();
   },
   "auc.consign": async (msg, user) => {
-    const actor = user.character, item = actor?.items.get(String(msg.item));
+    // Дом — тот, чью расписку видит игрок: после перезагрузки ГМа список «кто что смотрит» пуст,
+    // и без этого вещь ушла бы на вывешенный аукцион. Сдать можно только туда, куда игрок может подойти.
+    if (isId(msg.house)) watchers.sell.set(user.id, msg.house);
+    const actor = E.heroOf(user), item = actor?.items.get(String(msg.item));
     const reserve = Math.round(Number(msg.reserve));
-    if (!item || isUnident(item) || item.system.container || !(reserve >= 1 && reserve < 1e9) || !getHouse(sellHouse(user))) return refuse(user);
+    if (!item || isUnident(item) || item.system.container || !(reserve >= 1 && reserve < 1e9) || !reachable(sellHouse(user)) || !getHouse(sellHouse(user))) return refuse(user);
     if (item.type === "container" && item.system.contents?.size) return refuse(user);
     if (!["weapon", "equipment", "consumable", "tool", "loot", "container"].includes(item.type) || !(Number(item.system.quantity ?? 1) > 0)) return refuse(user);
     if (busy.has(item.uuid)) return;
@@ -149,7 +152,8 @@ const handlers = {
     } finally { busy.delete(item.uuid); }
   },
   "auc.back": async (msg, user) => {
-    const actor = user.character;
+    if (isId(msg.house)) watchers.sell.set(user.id, msg.house);
+    const actor = E.heroOf(user);
     await editHouse(sellHouse(user), async (h) => {
       const c = h.consigned.find((x) => x.id === msg.id && x.actorId === actor?.id);
       if (!c || !["held", "unsold"].includes(c.status)) return null;
@@ -162,7 +166,8 @@ const handlers = {
     refreshBook();
   },
   "auc.collect": async (msg, user) => {
-    const actor = user.character;
+    if (isId(msg.house)) watchers.sell.set(user.id, msg.house);
+    const actor = E.heroOf(user);
     await editHouse(sellHouse(user), async (h) => {
       const c = h.consigned.find((x) => x.id === msg.id && x.actorId === actor?.id);
       if (!c || c.status !== "sold") return null;
@@ -197,7 +202,8 @@ const posterAct = {
 };
 const showPoster = (data) => data && openPoster(data, posterAct);
 const sellAct = {
-  consign: (item, reserve) => send("auc.consign", { item, reserve }), back: (id) => send("auc.back", { id }), collect: (id) => send("auc.collect", { id }),
+  consign: (item, reserve) => send("auc.consign", { item, reserve, house: sellView()?.id }),
+  back: (id) => send("auc.back", { id, house: sellView()?.id }), collect: (id) => send("auc.collect", { id, house: sellView()?.id }),
   poster: () => send("auc.poster", { house: sellView()?.id }), typeLine
 };
 const hallAct = {
@@ -284,7 +290,7 @@ export function openMain() {
 }
 /** Кто уже записался на идущие торги — в зал, остальные — к афише. */
 handlers["auc.hallOrPoster"] = (msg, user) => {
-  const id = E.hallOpen(), a = user.character;
+  const id = E.hallOpen(), a = E.heroOf(user);
   if (id && a && reachable(id) && getHouse(id)?.going[a.id]) return void E.joinHall(user);
   return handlers["auc.poster"]({}, user);
 };
